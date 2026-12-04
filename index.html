@@ -20,12 +20,41 @@
     <title>Holio Robotics</title>
 </head>
 <body class="flex justify-center mx-5">
-    <div id="floating-header" class="fixed top-10 left-1/2 -translate-x-1/2 z-50 bg-white shadow-lg rounded-lg p-2 opacity-0 pointer-events-none transition-opacity duration-300">
-        <div class="flex items-center gap-30">
+    <div id="floating-header" class="fixed top-10 left-1/2 -translate-x-1/2 z-50 w-72 max-w-[calc(100vw-2rem)] bg-white shadow-lg rounded-lg p-2 opacity-0 pointer-events-none transition-[opacity,width] duration-300">
+        <div class="flex items-center">
             <h1 class="logo font-bold text-1xl p-2">HOLIO</h1>
-            <i class="hgi hgi-stroke hgi-rounded hgi-menu-09 cursor-pointer font-semibold p-2 bg-[#f5f5f5] rounded"></i>
+            <button id="menu-btn" class="cursor-pointer p-2 px-3 pt-3 bg-[#f5f5f5] rounded-md ml-auto">
+                <i id="menu-icon" class="hgi hgi-stroke hgi-rounded hgi-menu-09 cursor-pointer font-semibold text-black"></i>
+            </button>
         </div>
+        
+        <!-- Dropdown panel -->
+        <div id="menu-panel" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+            <div class="overflow-hidden">
+                <div class="grid grid-cols-2 gap-4 pt-3">
 
+                    <ul class="flex flex-col gap-1 list-none">
+                        <li><a href="#mission" class="block px-3 py-3 rounded hover:bg-[#f5f5f5]">Mission</a></li>
+                        <li><a href="#focus" class="block px-3 py-3 rounded hover:bg-[#f5f5f5]">Focus</a></li>
+                        <li><a href="#community" class="block px-3 py-3 rounded hover:bg-[#f5f5f5]">Community</a></li>
+                        <li><a href="#contact" class="block px-3 py-3 rounded hover:bg-[#f5f5f5]">Contact</a></li>
+                    </ul>
+
+                    <ul class="flex flex-col gap-1 list-none bg- rounded-lg p-2">
+                        <li><a href="#" class="flex items-center gap-2 px-3 py-3 rounded hover:bg-[#f5f5f5]"><i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02"></i> Linkedin</a></li>
+                        <li><a href="#" class="flex items-center gap-2 px-3 py-3 rounded hover:bg-[#f5f5f5]"><i class="hgi hgi-stroke hgi-rounded hgi-new-twitter"></i> X</a></li>
+                        <li><a href="#" class="flex items-center gap-2 px-3 py-3 rounded hover:bg-[#f5f5f5]"><i class="hgi hgi-stroke hgi-rounded hgi-instagram"></i> Instagram</a></li>
+                        <button class="w-full bg-[#002F02] text-white rounded-lg p-3 mt-3 mb-1 cursor-pointer">
+                            Partner with us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i>
+                        </button>
+                    </ul>
+
+                    
+
+
+                </div>
+            </div>
+         </div>
     </div>
     <div class="w-full max-w-[100%]">
         <div class="bg-[url('images/hero.png')] bg-cover bg-center bg-no-repeat min-h-screen w-full rounded-[18px] my-5 text-white sticky top-5 h-[calc(100vh-2.5rem)]">
@@ -131,7 +160,7 @@
                 </div>
             </div>
         </div>
-         <div id="slide-2" class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
+         <div class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
             <div class="flex items-center p-10 pt-20">
                 <div class="flex-2">
                     <div class="">
@@ -179,10 +208,34 @@
 
             HeroHeader.classList.toggle('opacity-0', onLaterSlides);
             HeroHeader.classList.toggle('pointer-events-none', onLaterSlides);
+
+            if (!onLaterSlides) setMenu(false);
         }
 
         window.addEventListener('scroll', () =>{
             updateHeader();
+        })
+
+        const menuBtn = document.getElementById('menu-btn');
+        const menuPanel = document.getElementById('menu-panel');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function setMenu(open) {
+            menuPanel.classList.toggle('grid-rows-[1fr]', open);
+            menuPanel.classList.toggle('grid-rows-[0fr]', !open);
+            menuIcon.classList.toggle('hgi-cancel-01', open);
+            menuIcon.classList.toggle('hgi-menu-09', !open);
+
+            floatingHeader.classList.toggle('w-[36rem]', open);
+            floatingHeader.classList.toggle('w-72', !open);
+        }
+
+        menuBtn.addEventListener('click', () =>{
+            setMenu(!menuPanel.classList.contains('grid-rows-[1fr]'));
+        });
+
+        menuPanel.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => setMenu(false));
         })
     </script>
 </body>
