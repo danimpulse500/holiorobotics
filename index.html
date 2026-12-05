@@ -22,12 +22,15 @@
         @theme {
             --font-sans: "Poppins", sans-serif;
         }
+        html {
+            overflow-x: clip;
+        }
     </style>
 
     <title>Holio Robotics</title>
 </head>
 <body class="flex justify-center mx-5">
-    <div id="floating-header" class="fixed top-10 left-1/2 -translate-x-1/2 z-50 w-72 max-w-[calc(100vw-2rem)] bg-white shadow-lg rounded-lg p-2 opacity-0 pointer-events-none transition-[opacity,width] duration-300">
+    <div id="floating-header" class="fixed top-10 md:top-10 insert-x-0 mx-auto z-50 w-72 max-w-[calc(100vw-2rem)] bg-white shadow-lg rounded-lg p-2 opacity-0 pointer-events-none transition-[opacity,width] duration-300">
         <div class="flex items-center">
             <h1 class="logo font-bold text-1xl p-2">HOLIO</h1>
             <button id="menu-btn" class="cursor-pointer p-2 px-3 pt-3 bg-[#f5f5f5] rounded-md ml-auto">
@@ -51,9 +54,11 @@
                         <li><a href="#" class="flex items-center gap-2 px-3 py-3 rounded hover:bg-[#f5f5f5]"><i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02"></i> Linkedin</a></li>
                         <li><a href="#" class="flex items-center gap-2 px-3 py-3 rounded hover:bg-[#f5f5f5]"><i class="hgi hgi-stroke hgi-rounded hgi-new-twitter"></i> X</a></li>
                         <li><a href="#" class="flex items-center gap-2 px-3 py-3 rounded hover:bg-[#f5f5f5]"><i class="hgi hgi-stroke hgi-rounded hgi-instagram"></i> Instagram</a></li>
-                        <button class="w-full bg-[#002F02] text-white rounded-lg p-3 mt-3 mb-1 cursor-pointer">
-                            Partner with us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i>
-                        </button>
+                        <a href="mailto:holioindustriesinc@gmail.com" target="_blank" rel="noopener noreferrer">
+                            <button class="w-full bg-[#002F02] text-white rounded-lg p-3 mt-3 mb-1 cursor-pointer">
+                                Join Us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i>
+                            </button>
+                        </a>
                     </ul>
 
                     
@@ -65,7 +70,7 @@
     </div>
     <div class="w-full max-w-[100%]">
         <div class="bg-[url('images/hero.png')] bg-cover bg-center bg-no-repeat min-h-screen w-full rounded-[18px] my-5 text-white sticky top-5 h-[calc(100vh-2.5rem)]">
-            <header id="hero-header" class="flex justify-between items-center p-10">
+            <header id="hero-header" class="hidden md:flex justify-between items-center p-10">
                 <nav class="flex gap-8 items-center ">
                     <h1 class="logo font-bold text-2xl">HOLIO</h1>
                     <ui class="flex gap-5 list-none">
@@ -76,38 +81,42 @@
                         <li><a href="">Contact</a></li>
                     </ui>
                 </nav>
-                <button class="btn bg-white text-black p-4 rounded-full cursor-pointer">Partner with us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
+                <button class="btn bg-white text-black p-4 rounded-full cursor-pointer">Join Us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
             </header>
-            <div class="p-10">
+            <div class="p-10 pt-30 md:pt-0">
                 <h1 class="text-4xl font-bold">Robotics built by Africans <br> for Africa.</h1>
                 <p class="text-16 my-10">Holio is a Pan-African robotics and engineering organization building <br> technology for defence and agriculture, so the continent can protect itself and feed itself.</p>
-                <button class="btn bg-white text-black p-4 rounded-full cursor-pointer me-3">Partner with us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
-                <button class="btn bg-white text-black rounded-full cursor-pointer p-3">Follow the build <i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02 bg-[#0D0E0E] p-1 rounded-full text-white"></i></button>
-            </div>
+                <div class="flex flex-col md:flex-row gap-3 ">
+                    <button class="btn bg-white text-black p-4 rounded-full cursor-pointer w-fit">Partner with us <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
+                    <a href="https://www.linkedin.com/company/holiorobotics" target="_blank" rel="noopener noreferrer">
+                        <button class="btn bg-white text-black rounded-full cursor-pointer p-3">Follow the build <i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02 bg-[#0D0E0E] p-1 rounded-full text-white"></i></button>
+                    </a>
+                </div>
+                </div>
         </div>
-        <div id="slide-2" class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
-            <div class="flex items-center p-10 pt-20">
+        <div id="slide-2" class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-fit md:h-[calc(100vh-2.5rem)] ">
+            <div class="flex flex-col md:flex-row items-center p-10 pt-10 md:pt-20">
                 <div class="flex-2">
                     <div class="">
-                        <h2 class="text-2xl mb-15 ">The problem</h2>
-                        <h1 class="text-4xl font-bold text-[#002F02]">Africa's biggest challenges need <br> Africa's own technology.</h1>
+                        <h2 class="text-2xl mb-15">The problem</h2>
+                        <h1 class="text-3xl md:text-4xl font-bold text-[#002F02]">Africa's biggest challenges need Africa's own technology.</h1>
                         <p class="text-16 my-10">Millions of farmers still work without the tools that raise yields. Disasters <br> strike faster than rescue teams can reach them. Too much of the technology the continent depends <br> on is designed far away, for other conditions, and owned by others.</p>
                         <button class="btn bg-[#002F02] text-white rounded-full cursor-pointer p-3">Follow the build <i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02 bg-white p-1 rounded-full text-[#0D0E0E]"></i></button>
                         
                     </div>
     
                 </div>
-                <div class="flex-1 ">
+                <div class="flex-1 mt-5 md:mt-0">
                     <img src="/images/pinhead_africa-agr.png" alt="">
                 </div>
             </div>
         </div>
-        <div id="mission" class="bg-[#002F02] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
-            <div class="flex items-center p-10 pt-20">
+        <div id="mission" class="bg-[#002F02] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-fit md:h-[calc(100vh-2.5rem)] ">
+            <div class="flex flex-col md:flex-row items-center p-10 pt-10 md:pt-20">
                 <div class="flex-2">
                     <div class="text-white">
                         <h2 class="text-2xl mb-15 ">Mission</h2>
-                        <h1 class="text-4xl font-bold text-white">A secure, self-reliant, and <br> food-secure Africa.</h1>
+                        <h1 class="text-3xl md:text-4xl font-bold text-white">A secure, self-reliant, and <br> food-secure Africa.</h1>
                         <p class="text-16 my-10">Holio exists to design, manufacture, and deploy robotics across Africa <br> that safeguard nations, raise agricultural productivity, and reinvest in <br> human potential.</p>
                     </div>
     
@@ -117,33 +126,33 @@
                 </div>
             </div>
         </div>
-        <div id="focus" class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
-            <div class="text-[#002f02] px-20 pt-20">
+        <div id="focus" class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-fit md:h-[calc(100vh-2.5rem)] ">
+            <div class="text-[#002f02] px-10 pt-10 md:px-20 md:pt-20">
                 <h2 class="text-2xl">Focus areas</h2>
-                <h1 class="text-4xl font-bold my-10">Two fields. One goal.</h1>
+                <h1 class="text-3xl md:text-4xl font-bold my-10">Two fields. One goal.</h1>
             </div>
-            <div class="flex items-center px-20 gap-8">
+            <div class="flex flex-col md:flex-row items-center px-10 md:px-20 gap-8">
                 <div class="flex-1">
                     <div class="bg-white rounded-[15px] p-8">
                         <h2 class="text-2xl">Agriculture</h2>
                         <p class="text-16 my-8">We are developing robotic systems that help farmers do more with the land, water, and labour they have, from field monitoring to smarter crop care. Better yields mean stronger food security.</p>
-                        <button class="btn bg-white text-black py-4 rounded-full cursor-pointer">Explore our agriculture focus <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
+                        <button class="btn bg-white text-black py-4 rounded-full cursor-pointer text-left">Explore our agriculture focus <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
                     </div>
                 </div>
                 <div class="flex-1 ">
                     <div class="bg-white rounded-[15px] p-8">
                         <h2 class="text-2xl">Defence and rescue</h2>
                         <p class="text-16 my-8">We are developing robots that go where it is too dangerous or too slow for people to go first, helping teams find survivors and respond to emergencies faster.</p>
-                        <button class="btn bg-white text-black py-4 rounded-full cursor-pointer">Explore our defence focus <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
+                        <button class="btn bg-white text-black py-4 rounded-full cursor-pointer text-left">Explore our defence focus <i class="hgi hgi-stroke hgi-rounded hgi-arrow-up-right-01"></i></button>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="bg-[#144316] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
-            <div class="text-white px-20 py-20">
+        <div class="bg-[#144316] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-fit md:h-[calc(100vh-2.5rem)] ">
+            <div class="text-white px-10 pt-10 md:px-20 md:pt-20 mb-10 md:mb-20">
                 <h2 class="text-2xl">How we work</h2>
             </div>
-            <div class="flex items-center px-20 gap-8">
+            <div class="flex flex-col md:flex-row items-center px-10 md:px-20 gap-8">
                 <div class="flex-1">
                     <div class="bg-[#002F02] rounded-[15px] p-8 text-white">
                         <i class="hgi hgi-stroke hgi-rounded hgi-file-box text-3xl"></i>
@@ -167,26 +176,28 @@
                 </div>
             </div>
         </div>
-         <div class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
-            <div class="flex items-center p-10 pt-20">
+         <div class="bg-[#F5F5F5] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-fit md:h-[calc(100vh-2.5rem)] ">
+            <div class="flex flex-col md:flex-row items-center p-10 pt-10 md:pt-20">
                 <div class="flex-2">
                     <div class="">
                         <h2 class="text-2xl mb-15 ">Team</h2>
                         <h1 class="text-4xl font-bold text-[#002F02]">Built by Africans for Africans</h1>
                         <p class="text-16 mt-10">Hi, I'm David CHukwuchebem, the founder of Holio. I am 18, <br> I don't have a college degree, <br> all I have is a vission and a burning desire to achieve it.</p>
                         <p class="mb-10 mt-3 font-light text-sm">If you're an early believer and want to support <br> our mission in anyway, send me a DM on Linkedin.</p>
-                        <button class="btn bg-[#002F02] text-white rounded-full cursor-pointer p-3">Follow me <i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02 bg-white p-1 rounded-full text-[#0D0E0E]"></i></button>
+                        <a href="https://www.linkedin.com/in/david-chukwuchebem" target="_blank" rel="noopener noreferrer">
+                            <button class="btn bg-[#002F02] text-white rounded-full cursor-pointer p-3">Follow me <i class="hgi hgi-stroke hgi-rounded hgi-linkedin-02 bg-white p-1 rounded-full text-[#0D0E0E]"></i></button>
+                        </a>
                         
                     </div>
     
                 </div>
                 <div class="flex-1 ">
-                    <img src="/images/team.png" alt="">
+                    <img src="/images/team.png" class="mt-5 md:mt-0" alt="">
                 </div>
             </div>
         </div>
-        <div id="community" class="bg-[#ffffff] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-[calc(100vh-2.5rem)] ">
-            <div class="flex items-center p-10 pt-20">
+        <div id="community" class="bg-[#ffffff] min-h-screen w-full rounded-[15px] my-5 sticky top-5 h-fit md:h-[calc(100vh-2.5rem)] ">
+            <div class="flex flex-col md:flex-row items-center p-10 pt-10 md:pt-20">
                 <div class="flex-2">
                     <div class="text-[#0D0E0E]">
                         <h2 class="text-2xl mb-15 ">Community pledge</h2>
@@ -208,7 +219,8 @@
         const slide2 = document.getElementById('slide-2');
 
         function updateHeader() {
-            const onLaterSlides = slide2.getBoundingClientRect().top < window.innerHeight /2;
+            const isMobile = window.innerWidth < 768;
+            const onLaterSlides = isMobile || slide2.getBoundingClientRect().top < window.innerHeight /2;
 
             floatingHeader.classList.toggle('opacity-0', !onLaterSlides);
             floatingHeader.classList.toggle('pointer-events-none', !onLaterSlides);
@@ -219,9 +231,9 @@
             if (!onLaterSlides) setMenu(false);
         }
 
-        window.addEventListener('scroll', () =>{
-            updateHeader();
-        })
+        updateHeader();
+        window.addEventListener('scroll', updateHeader);
+        window.addEventListener('resize', updateHeader);
 
         const menuBtn = document.getElementById('menu-btn');
         const menuPanel = document.getElementById('menu-panel');
